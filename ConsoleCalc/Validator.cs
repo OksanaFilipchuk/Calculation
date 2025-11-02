@@ -1,0 +1,99 @@
+﻿
+using ConsoleCalc.Enums;
+using System.Text;
+
+namespace ConsoleCalc
+{
+    internal class Validator
+    {
+        private static readonly Dictionary<ValidationErrorType, string> Messages =
+            new Dictionary<ValidationErrorType, string>
+            {
+                [ValidationErrorType.InvalidOrder] = "Invalid order of symbols",
+                [ValidationErrorType.InvalidNumber] = "Invalid number ",
+                [ValidationErrorType.InvalidOperation] = "Invalid operation ",
+            };
+        public static List<ValidationError> Validate(List<StringPart> stringPartsList)
+        {
+            List<ValidationError> issues = new List<ValidationError>();
+
+            for (int i = 0; i < stringPartsList.Count; i++)
+            {
+                StringPart currentItem = stringPartsList[i];
+
+                if (i == 0 && currentItem.CharType == StringPartType.MathOperation)
+                {
+                    bool isSymbolValid = currentItem.MathOperation != MathOperations.Divide 
+                        && currentItem.MathOperation != MathOperations.Multiple
+                        && currentItem.MathOperation != MathOperations.Equal;
+                    if (!isSymbolValid)
+                    {
+                        ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value);
+                        issues.Add(error);
+                        continue;
+                    }    
+                }
+
+                if (i == stringPartsList.Count - 1)
+                {
+                    bool isLastSymbolValid = currentItem.CharType == StringPartType.PossibleNumber || currentItem.MathOperation==MathOperations.Equal;
+                    if (!isLastSymbolValid)
+                    {
+                        ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value, Parser.FromParsedToString(stringPartsList, i-1));
+                        issues.Add(error);
+
+                    }
+                }
+
+                if (i != 0 && currentItem.CharType == StringPartType.MathOperation && stringPartsList[i - 1].CharType == StringPartType.MathOperation)
+                {
+                    ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value,Parser.FromParsedToString(stringPartsList,i-1));
+                    issues.Add(error);
+                }
+
+                if (currentItem.CharType == StringPartType.PossibleNumber)
+                {
+                    if (double.TryParse(currentItem.Value, out var parsedNumber))
+                    {
+                        currentItem.NumberValue = parsedNumber;
+                        currentItem.CharType = StringPartType.Number;
+                    }
+                    else 
+                    { 
+                        ValidationError error = new ValidationError( ValidationErrorType.InvalidNumber, currentItem.Value, Parser.FromParsedToString(stringPartsList, i-1));
+                        issues.Add(error);
+                    }
+                }
+
+            }
+            return issues;
+        }
+
+        public static void DisplayIssues(List<ValidationError> issues)
+        {
+            if (issues.Count != 0)
+            {
+                Console.WriteLine(new string('-', 40));
+                Console.ForegroundColor = ConsoleColor.Red;
+
+                Console.WriteLine(" It looks like the input you provided isn't valid. Please double-check the format and try again.");
+            }
+            foreach (var item in issues)
+            {
+                string message = getMessage(item);
+                Console.WriteLine("\t - " + message);
+            }
+            Console.ResetColor();
+            Console.WriteLine(new string('-', 40));
+
+        }
+
+        public static string getMessage(ValidationError issue)
+        {
+            StringBuilder result = new StringBuilder();
+            string message = Messages[issue.ValidationErrorType];
+            result.Append(message);
+            return result.ToString();
+        }
+    }
+}
