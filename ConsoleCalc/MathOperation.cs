@@ -5,14 +5,24 @@ public record MathOperation(string Symbol, int Priority, Func<double, double, do
 
 internal class Operation
 {
-    public static readonly MathOperation Add = new(MathOperations.Add.ToString(), 3, (x, y) => x + y);
-    public static readonly MathOperation Subtract = new(MathOperations.Substract.ToString(), 4, (x, y) => x - y);
-    public static readonly MathOperation Multiply = new(MathOperations.Multiple.ToString(), 1, (x, y) => x * y);
-    public static readonly MathOperation Divide = new(MathOperations.Divide.ToString(), 2, (x, y) => x / y);
+    public static readonly MathOperation Add = new(getSymbol(MathOperations.Add), 3, (x, y) => x + y);
+    public static readonly MathOperation Subtract = new(getSymbol(MathOperations.Substract), 4, (x, y) => x - y);
+    public static readonly MathOperation Multiply = new(getSymbol(MathOperations.Multiple), 1, (x, y) => x * y);
+    public static readonly MathOperation Divide = new(getSymbol(MathOperations.Divide), 2, (x, y) =>
+            {
+                if (y == 0)
+                    throw new DivideByZeroException("Cannot divide by zero.");
+                return x / y;
+            });
 
     public static readonly List<MathOperation> ByPriority =
         new[] { Add, Subtract, Multiply, Divide }
         .OrderBy(op => op.Priority)
         .ToList();
+
+    private static string getSymbol(MathOperations mathOperation)
+    {
+        return ((char)mathOperation).ToString();
+    }
 }
 
