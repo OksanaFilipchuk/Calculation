@@ -51,6 +51,8 @@ namespace ConsoleCalc
 
         public static void DisplayResult(string result)
         {
+            Console.WriteLine(new string('-', 40));
+            Console.Write("Result: ");
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine(result);
             Console.ResetColor();
