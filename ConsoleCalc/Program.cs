@@ -1,5 +1,6 @@
 ﻿
 using ConsoleCalc;
+using ConsoleCalc.Enums;
 using Serilog;
 using Serilog.Events;
 using System.Runtime.CompilerServices;

@@ -1,6 +1,7 @@
-﻿namespace ConsoleCalc.Enums
+﻿
+namespace ConsoleCalc.Enums
 {
-    internal enum StringPartType
+    public enum StringPartType
     {
         Token,
         PossibleNumber,

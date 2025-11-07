@@ -1,6 +1,6 @@
 ﻿namespace ConsoleCalc.Enums
 {
-    internal enum MathOperations
+    public enum MathOperations
     {
         Undefined,
         Multiple = '*',
