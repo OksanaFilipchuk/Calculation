@@ -1,6 +1,9 @@
 ﻿using ConsoleCalc.Enums;
 using Serilog;
+using System.Runtime.CompilerServices;
 using System.Text;
+
+[assembly: InternalsVisibleTo("ConsoleCalc.Test")]
 
 namespace ConsoleCalc
 {
@@ -63,7 +66,7 @@ namespace ConsoleCalc
 
         public static string FromParsedToString(List<StringPart> list, int? numberOfParts = null)
         {
-            int count = numberOfParts ?? list.Count;
+            int count = Math.Min(numberOfParts ?? list.Count, list.Count);
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < count; i++)
             {
