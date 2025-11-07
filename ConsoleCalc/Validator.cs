@@ -1,6 +1,8 @@
 ﻿
 using ConsoleCalc.Enums;
-using System.Text;
+using System.Runtime.CompilerServices;
+
+[assembly: InternalsVisibleTo("ConsoleCalc.Test")]
 
 namespace ConsoleCalc
 {
@@ -41,6 +43,7 @@ namespace ConsoleCalc
                     {
                         ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value, Parser.FromParsedToString(stringPartsList, i));
                         issues.Add(error);
+                        continue;
 
                     }
                 }
@@ -78,14 +81,13 @@ namespace ConsoleCalc
 
                 Console.WriteLine(" It looks like the input you provided isn't valid. Please double-check the format and try again.");
                 Console.ResetColor();
+                foreach (var issue in issues)
+                {
+                    displayMessage(issue);
+                }
+                Console.ResetColor();
+                Console.WriteLine(new string('-', 40));
             }
-            foreach (var issue in issues)
-            {
-                displayMessage(issue);
-            }
-            Console.ResetColor();
-            Console.WriteLine(new string('-', 40));
-
         }
 
         public static void displayMessage(ValidationError issue)
