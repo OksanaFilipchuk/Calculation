@@ -2,7 +2,9 @@
 using ConsoleCalc;
 using Serilog;
 using Serilog.Events;
-using ConsoleCalc.Enums;
+using System.Runtime.CompilerServices;
+
+[assembly: InternalsVisibleTo("ConsoleCalc.Test")]
 internal class Program
 {
     private static void Main(string[] args)
