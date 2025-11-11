@@ -45,8 +45,10 @@ namespace ConsoleCalc
                     CharList.Add(new StringPart(StringPartType.MathOperation, currentChar.ToString(), GetMathOperationType(currentChar)));
 
                 }
-
-                else throw new FormatException($"Invalid operation character: '{currentChar}'");
+                else 
+                {
+                    CharList.Add(new StringPart(StringPartType.Token, currentChar.ToString(), GetMathOperationType(currentChar)));
+                }
 
             }
             return CharList;
@@ -64,7 +66,7 @@ namespace ConsoleCalc
             return MathOperations.Undefined;
         }
 
-        public static string FromParsedToString(List<StringPart> list, int? numberOfParts = null)
+        public static string FromListToString(List<StringPart> list, int? numberOfParts = null)
         {
             int count = Math.Min(numberOfParts ?? list.Count, list.Count);
             StringBuilder sb = new StringBuilder();

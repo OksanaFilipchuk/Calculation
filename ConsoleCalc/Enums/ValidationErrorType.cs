@@ -2,10 +2,10 @@
 
 namespace ConsoleCalc.Enums
 {
-    internal enum ValidationErrorType
+    public enum ValidationErrorType
     {
         InvalidNumber,
         InvalidOrder,
-        InvalidOperation,
+        InvalidCharacter
     }
 }

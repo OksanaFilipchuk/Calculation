@@ -25,7 +25,7 @@ namespace ConsoleCalc
 
                 if (i == 0 && currentItem.CharType == StringPartType.MathOperation)
                 {
-                    bool isSymbolValid = currentItem.MathOperation != MathOperations.Divide 
+                    bool isSymbolValid = currentItem.MathOperation != MathOperations.Divide
                         && currentItem.MathOperation != MathOperations.Multiple
                         && currentItem.MathOperation != MathOperations.Equal;
                     if (!isSymbolValid)
@@ -33,15 +33,15 @@ namespace ConsoleCalc
                         ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value);
                         issues.Add(error);
                         continue;
-                    }    
+                    }
                 }
 
                 if (i == stringPartsList.Count - 1)
                 {
-                    bool isLastSymbolValid = currentItem.CharType == StringPartType.PossibleNumber || currentItem.MathOperation==MathOperations.Equal;
+                    bool isLastSymbolValid = currentItem.CharType == StringPartType.PossibleNumber || currentItem.MathOperation == MathOperations.Equal;
                     if (!isLastSymbolValid)
                     {
-                        ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value, Parser.FromParsedToString(stringPartsList, i));
+                        ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value, Parser.FromListToString(stringPartsList, i));
                         issues.Add(error);
                         continue;
 
@@ -50,7 +50,7 @@ namespace ConsoleCalc
 
                 if (i != 0 && currentItem.CharType == StringPartType.MathOperation && stringPartsList[i - 1].CharType == StringPartType.MathOperation)
                 {
-                    ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value,Parser.FromParsedToString(stringPartsList,i));
+                    ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value, Parser.FromListToString(stringPartsList, i));
                     issues.Add(error);
                 }
 
@@ -61,11 +61,16 @@ namespace ConsoleCalc
                         currentItem.NumberValue = parsedNumber;
                         currentItem.CharType = StringPartType.Number;
                     }
-                    else 
-                    { 
-                        ValidationError error = new ValidationError( ValidationErrorType.InvalidNumber, currentItem.Value, Parser.FromParsedToString(stringPartsList, i));
+                    else
+                    {
+                        ValidationError error = new ValidationError(ValidationErrorType.InvalidNumber, currentItem.Value, Parser.FromListToString(stringPartsList, i));
                         issues.Add(error);
                     }
+                }
+                if (currentItem.CharType == StringPartType.Token)
+                {
+                    ValidationError error = new ValidationError(ValidationErrorType.InvalidCharacter, currentItem.Value, Parser.FromListToString(stringPartsList, i));
+                    issues.Add(error);
                 }
 
             }
@@ -98,10 +103,6 @@ namespace ConsoleCalc
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine(issue.TargetValue);
             Console.ResetColor();
-
-
-
-
         }
     }
 }

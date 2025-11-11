@@ -2,7 +2,7 @@
 
 namespace ConsoleCalc
 {
-    internal class ValidationError
+    public class ValidationError
     {
         public string TargetValue { get; set; }
         public string StringBefore { get; set; }
