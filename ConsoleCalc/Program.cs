@@ -45,7 +45,7 @@ internal class Program
             {
                 Log.Warning("Validation issues found");
                 LogToFile("Validation issues found", LogLevels.Warning);
-                Validator.DisplayIssues(issues);
+                Validator.DisplayIssues(new ColoredIssues(issues, new ColorSchema()));
                 Log.Information("The issues have been displayed");
                 LogToFile("The issues have been displayed", LogLevels.Info);
             }
