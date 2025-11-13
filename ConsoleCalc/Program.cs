@@ -8,13 +8,11 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("ConsoleCalc.Test")]
 internal class Program
 {
+    private static string logDirectoryName = "logs";
     private static void Main(string[] args)
     {
-        Log.Logger = new LoggerConfiguration()
-        .WriteTo.File("info-log.txt", restrictedToMinimumLevel: LogEventLevel.Information)
-        .WriteTo.File("error-log.txt", restrictedToMinimumLevel: LogEventLevel.Error)
-        .CreateLogger();
 
+        ConfigSerilog();
         Boolean isRunning = true;
         Log.Information("The app started");
         LogToFile("The app started", LogLevels.Info);
@@ -26,7 +24,7 @@ internal class Program
             Log.Information($"Received input {inputString}");
             LogToFile($"Received input {inputString}", LogLevels.Info);
 
-            List<StringPart> parsed = null;
+            List<StringPart> parsed = [];
             try
             {
                 parsed = Parser.Parse(inputString);
@@ -37,7 +35,7 @@ internal class Program
                 LogToFile(e.Message, LogLevels.Error);
             }
             Console.WriteLine("Your expression:");
-            string parsedString = Parser.FromParsedToString(parsed);
+            string parsedString = Parser.FromListToString(parsed);
             Console.WriteLine(parsedString);
             Log.Information($"Parsed string:  {parsedString}");
             LogToFile($"Parsed string:  {parsedString}", LogLevels.Info);
@@ -46,7 +44,7 @@ internal class Program
             if (issues.Count > 0)
             {
                 Log.Warning("Validation issues found");
-                LogToFile("No validation issues found", LogLevels.Warning);
+                LogToFile("Validation issues found", LogLevels.Warning);
                 Validator.DisplayIssues(issues);
                 Log.Information("The issues have been displayed");
                 LogToFile("The issues have been displayed", LogLevels.Info);
@@ -89,8 +87,25 @@ internal class Program
         }
     }
 
+    public static void ConfigSerilog()
+    {
+        if (!Directory.Exists(logDirectoryName))
+            Directory.CreateDirectory("logs");
+
+        var infoPath = Path.Combine(logDirectoryName, "info-log.txt");
+        var errorPath = Path.Combine(logDirectoryName, "error-log.txt");
+
+        Log.Logger = new LoggerConfiguration()
+            .WriteTo.File(infoPath, restrictedToMinimumLevel: LogEventLevel.Information)
+            .WriteTo.File(errorPath, restrictedToMinimumLevel: LogEventLevel.Error)
+            .CreateLogger();
+    }
+
     public static void LogToFile(string message, LogLevels level)
     {
+        if (!Directory.Exists(logDirectoryName))
+            Directory.CreateDirectory("logs");
+
         string logFilePath = "log.txt";
         string logEntry = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} - [{level.ToString().ToUpper()}] {message}";
         File.AppendAllText(logFilePath, logEntry + Environment.NewLine);
