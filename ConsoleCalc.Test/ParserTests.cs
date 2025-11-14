@@ -21,13 +21,13 @@ namespace ConsoleCalc.Test
             // Assert
             Assert.Equal(expected, parts[0].Value);
             Assert.Equal(StringPartType.PossibleNumber, parts[0].CharType);
-            Assert.Equal(MathOperations.Undefined, parts[1].MathOperation);
+            Assert.Equal(MathOperations.Undefined, parts[0].MathOperation);
         }
 
         [Theory]
         [InlineData("1+2.5", "2.5")]
         [InlineData("1+1,5", "1,5")]
-        [InlineData("1+1,5.5", "1,5.0")]
+        [InlineData("1+1,5.5", "1,5.5")]
         public void Parser_ShouldParse_WhenNumberWithSeparatorProvided(string expression, string expectedPart)
         {
             // Arrange
@@ -37,8 +37,8 @@ namespace ConsoleCalc.Test
             var parts = Parser.Parse(expression);
 
             // Assert
-            Assert.Equal(expectedPart, parts[1].Value);
-            Assert.Equal(StringPartType.PossibleNumber, parts[0].CharType);
+            Assert.Equal(expectedPart, parts[2].Value);
+            Assert.Equal(StringPartType.PossibleNumber, parts[2].CharType);
         }
 
         [Theory]
@@ -46,7 +46,7 @@ namespace ConsoleCalc.Test
         [InlineData("-268", "-268")]
         [InlineData("-0,7", "-0,7")]
         [InlineData("+1.5", "+1.5")]
-        public void Parser_ShouldParse_WhenFirstNumberWithSignProvided(string expression, string expectedPart)
+        public void Parser_ShouldParse_WhenFirstNumberWithSignProvided(string expression, string expectedPartValue)
         {
             // Arrange
             string input = expression;
@@ -55,17 +55,17 @@ namespace ConsoleCalc.Test
             var parts = Parser.Parse(expression);
 
             // Assert
-            Assert.Equal(expectedPart, parts[0].Value);
-            Assert.Equal(StringPartType.MathOperation, parts[1].CharType);
-            Assert.Equal(MathOperations.Undefined, parts[1].MathOperation);
+            Assert.Equal(expectedPartValue, parts[0].Value);
+            Assert.Equal(StringPartType.PossibleNumber, parts[0].CharType);
+            Assert.Equal(MathOperations.Undefined, parts[0].MathOperation);
         }
 
         [Theory]
         [InlineData("1+5", "+", MathOperations.Add)]
         [InlineData("1-5", "-", MathOperations.Substract)]
         [InlineData("1/5", "/", MathOperations.Divide)]
-        [InlineData("1*5", "/", MathOperations.Multiple)]
-        [InlineData("1*+5", "/", MathOperations.Multiple)]
+        [InlineData("1*5", "*", MathOperations.Multiple)]
+        [InlineData("1*+5", "*", MathOperations.Multiple)]
         public void Parser_ShouldParse_WhenMathOperatorProvided(string expression, string expectedPartValue, MathOperations expectedMathOperation)
         {
             // Arrange
@@ -95,7 +95,7 @@ namespace ConsoleCalc.Test
             // Assert
             Assert.Equal(expected, parts[0].Value);
             Assert.Equal(StringPartType.Token, parts[0].CharType);
-            Assert.Equal(MathOperations.Undefined, parts[1].MathOperation);
+            Assert.Equal(MathOperations.Undefined, parts[0].MathOperation);
         }
 
         [Theory]
