@@ -12,6 +12,7 @@ namespace ConsoleCalc
         static public List<StringPart> Parse(string inputString)
         {
             Log.Information($"The parse method started");
+            Program.LogToFile($"The parse method started", LogLevels.Info);
             List<StringPart> CharList = new List<StringPart>();
             StringBuilder acc = new StringBuilder();
 
@@ -47,6 +48,11 @@ namespace ConsoleCalc
                 }
                 else 
                 {
+                    if (acc.Length > 0)
+                    {
+                        CharList.Add(new StringPart(StringPartType.PossibleNumber, acc.ToString()));
+                        acc.Clear();
+                    }
                     CharList.Add(new StringPart(StringPartType.Token, currentChar.ToString(), GetMathOperationType(currentChar)));
                 }
 
@@ -68,13 +74,19 @@ namespace ConsoleCalc
 
         public static string FromListToString(List<StringPart> list, int? numberOfParts = null)
         {
+            //list.ToString();
+            
+
             int count = Math.Min(numberOfParts ?? list.Count, list.Count);
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < count; i++)
-            {
-                sb.Append(list[i].Value.ToString());
-            }
-            return sb.ToString();
+            string result = String.Join("", list.Take(count).Select(p=>p.Value));
+            return result;
+
+            //StringBuilder sb = new StringBuilder();
+            //for (int i = 0; i < count; i++)
+            //{
+            //    sb.Append(list[i].Value.ToString());
+            //}
+            //return sb.ToString();
         }
 
     }
