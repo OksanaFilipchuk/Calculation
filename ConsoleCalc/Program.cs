@@ -34,9 +34,21 @@ internal class Program
                 Log.Error(e.Message);
                 LogToFile(e.Message, LogLevels.Error);
             }
-            Console.WriteLine("Your expression:");
+
             string parsedString = Parser.FromListToString(parsed);
-            Console.WriteLine(parsedString);
+            if (parsedString.Length > 0)
+            {
+                Console.WriteLine("Your expression:");
+                Console.WriteLine(parsedString);
+            }
+            else
+            {
+                Log.Information($"Parsed string:  {parsedString}");
+                LogToFile($"Parsed string:  {parsedString}", LogLevels.Info);
+                Console.WriteLine("Your expression is empty");
+            }
+
+
             Log.Information($"Parsed string:  {parsedString}");
             LogToFile($"Parsed string:  {parsedString}", LogLevels.Info);
 

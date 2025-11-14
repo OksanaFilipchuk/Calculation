@@ -8,6 +8,7 @@ namespace ConsoleCalc
         public static string count(List<StringPart> list)
         {
             Log.Information("The count method started");
+            Program.LogToFile($"The count method started", LogLevels.Info);
             var listToCount = new List<StringPart>(list);
 
             foreach (var operation in Operation.ByPriority)
