@@ -1,5 +1,9 @@
-﻿namespace ConsoleCalc;
+﻿using System.Runtime.CompilerServices;
 using ConsoleCalc.Enums;
+
+[assembly: InternalsVisibleTo("ConsoleCalc.Test")]
+
+namespace ConsoleCalc;
 
 public record MathOperation(string Symbol, int Priority, Func<double, double, double> Perform);
 
