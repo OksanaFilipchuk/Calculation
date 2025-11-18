@@ -1,5 +1,6 @@
 ﻿
 using ConsoleCalc.Enums;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("ConsoleCalc.Test")]
@@ -27,15 +28,13 @@ internal class Validator
 
             if (i == 0 && currentItem.CharType == StringPartType.MathOperation)
             {
-                bool isSymbolValid = currentItem.MathOperation != MathOperations.Divide
-                    && currentItem.MathOperation != MathOperations.Multiple
-                    && currentItem.MathOperation != MathOperations.Equal;
+                bool isSymbolValid = currentItem.MathOperation is MathOperations.Add or MathOperations.Substract;
                 if (!isSymbolValid)
                 {
                     ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value);
                     issues.Add(error);
-                    continue;
                 }
+                continue;
             }
 
             if (i == stringPartsList.Count - 1)
@@ -43,7 +42,10 @@ internal class Validator
                 bool isLastSymbolValid = currentItem.CharType == StringPartType.PossibleNumber || currentItem.MathOperation == MathOperations.Equal;
                 if (!isLastSymbolValid)
                 {
-                    ValidationError error = new ValidationError(ValidationErrorType.InvalidOrder, currentItem.Value, Parser.FromListToString(stringPartsList, i));
+                    ValidationErrorType errorType = currentItem.CharType == StringPartType.MathOperation
+                        ? ValidationErrorType.InvalidOrder
+                        : ValidationErrorType.InvalidCharacter;
+                    ValidationError error = new ValidationError(errorType, currentItem.Value, Parser.FromListToString(stringPartsList, i));
                     issues.Add(error);
                     continue;
 
@@ -57,8 +59,10 @@ internal class Validator
             }
 
             if (currentItem.CharType == StringPartType.PossibleNumber)
+
             {
-                if (double.TryParse(currentItem.Value, out var parsedNumber))
+                int separatorNumber = currentItem.Value.Split(',', '.').Length;
+                if (separatorNumber <= 1 && double.TryParse(currentItem.Value, CultureInfo.InvariantCulture, out var parsedNumber))
                 {
                     currentItem.NumberValue = parsedNumber;
                     currentItem.CharType = StringPartType.Number;
