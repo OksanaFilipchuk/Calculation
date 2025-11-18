@@ -46,7 +46,7 @@ namespace ConsoleCalc
                     CharList.Add(new StringPart(StringPartType.MathOperation, currentChar.ToString(), GetMathOperationType(currentChar)));
 
                 }
-                else 
+                else
                 {
                     if (acc.Length > 0)
                     {
@@ -74,19 +74,11 @@ namespace ConsoleCalc
 
         public static string FromListToString(List<StringPart> list, int? numberOfParts = null)
         {
-            //list.ToString();
-            
+
 
             int count = Math.Min(numberOfParts ?? list.Count, list.Count);
-            string result = String.Join("", list.Take(count).Select(p=>p.Value));
+            string result = String.Join("", list.Take(count).Select(p => p.Value));
             return result;
-
-            //StringBuilder sb = new StringBuilder();
-            //for (int i = 0; i < count; i++)
-            //{
-            //    sb.Append(list[i].Value.ToString());
-            //}
-            //return sb.ToString();
         }
 
     }
