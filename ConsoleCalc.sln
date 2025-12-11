@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleCalc", "ConsoleCalc\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleCalc.Test", "ConsoleCalc.Test\ConsoleCalc.Test.csproj", "{7A883C11-4485-4F8C-9C5D-FF499C01223C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculator.Logic", "Calculator.Logic\Calculator.Logic.csproj", "{81A49FE1-F8B5-4E21-9EC7-42A9EA59612E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{7A883C11-4485-4F8C-9C5D-FF499C01223C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7A883C11-4485-4F8C-9C5D-FF499C01223C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7A883C11-4485-4F8C-9C5D-FF499C01223C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81A49FE1-F8B5-4E21-9EC7-42A9EA59612E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81A49FE1-F8B5-4E21-9EC7-42A9EA59612E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81A49FE1-F8B5-4E21-9EC7-42A9EA59612E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81A49FE1-F8B5-4E21-9EC7-42A9EA59612E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

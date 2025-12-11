@@ -1,6 +1,7 @@
 ﻿
 using ConsoleCalc;
 using ConsoleCalc.Enums;
+using ConsoleCalc.Setting;
 using Serilog;
 using Serilog.Events;
 using System.Runtime.CompilerServices;
@@ -9,14 +10,26 @@ using System.Runtime.CompilerServices;
 internal class Program
 {
     private static string logDirectoryName = "logs";
+
     private static void Main(string[] args)
     {
 
+        var commonSetting = (CommonSetting)new CommonSetting().Load();
+        commonSetting.Save();
+        commonSetting.Apply();
+
+        var separatorSettings = (SeparatorSettings)new SeparatorSettings().Load();
+        separatorSettings.Save();
+
+        var validationErrorSetting = (ValidationErrorSetting)new ValidationErrorSetting().Load();
+        validationErrorSetting.Save();
+
         ConfigSerilog();
-        Boolean isRunning = true;
+        bool isRunning = true;
         Log.Information("The app started");
         LogToFile("The app started", LogLevels.Info);
         Console.WriteLine("========Calculator=======");
+
         while (isRunning)
         {
             Console.WriteLine("What would like to count? Provide expression. Press Enter to see result");
@@ -57,7 +70,8 @@ internal class Program
             {
                 Log.Warning("Validation issues found");
                 LogToFile("Validation issues found", LogLevels.Warning);
-                Validator.DisplayIssues(new ColoredIssues(issues, new ColorSchema()));
+
+                //Validator.DisplayIssues(new ColoredIssues(issues, validationErrorSetting as ValidationErrorSetting));
                 Log.Information("The issues have been displayed");
                 LogToFile("The issues have been displayed", LogLevels.Info);
             }
@@ -68,7 +82,7 @@ internal class Program
 
                 try
                 {
-                    string result = Counter.count(parsed);
+                    double result = Counter.Count(parsed);
                     Counter.DisplayResult(result);
                 }
                 catch (Exception e)
@@ -79,11 +93,17 @@ internal class Program
                 }
 
             }
+            if (commonSetting.AutomaticalyRunNextCalculation)
+            {
+                isRunning = true;
+            }
+            else
+            {
+                Console.WriteLine("Press 'y' to continue. Press any another key to exit");
+                string runNext = Console.ReadLine().ToLower();
+                isRunning = runNext == "y";
+            }
 
-            Console.WriteLine("Press 'y' to continue. Press any another key to exit");
-            string runNext = Console.ReadLine().ToLower();
-
-            isRunning = runNext == "y";
             if (isRunning)
             {
                 Log.Information("The new calculation selected");

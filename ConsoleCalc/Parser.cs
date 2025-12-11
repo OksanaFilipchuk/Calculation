@@ -74,8 +74,6 @@ namespace ConsoleCalc
 
         public static string FromListToString(List<StringPart> list, int? numberOfParts = null)
         {
-
-
             int count = Math.Min(numberOfParts ?? list.Count, list.Count);
             string result = String.Join("", list.Take(count).Select(p => p.Value));
             return result;

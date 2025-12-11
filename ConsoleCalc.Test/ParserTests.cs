@@ -65,7 +65,7 @@ namespace ConsoleCalc.Test
         [InlineData("1-5", "-", MathOperations.Substract)]
         [InlineData("1/5", "/", MathOperations.Divide)]
         [InlineData("1*5", "*", MathOperations.Multiple)]
-        [InlineData("1*+5", "*", MathOperations.Multiple)]
+        [InlineData("1*-5", "*", MathOperations.Multiple)]
         public void Parser_ShouldParse_WhenMathOperatorProvided(string expression, string expectedPartValue, MathOperations expectedMathOperation)
         {
             // Arrange

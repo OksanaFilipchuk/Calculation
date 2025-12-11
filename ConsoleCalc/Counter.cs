@@ -5,52 +5,58 @@ namespace ConsoleCalc
 {
     internal class Counter
     {
-        public static string count(List<StringPart> list)
+        public static double Count(List<StringPart> list)
         {
             Log.Information("The count method started");
             Program.LogToFile($"The count method started", LogLevels.Info);
             var listToCount = new List<StringPart>(list);
+            if (list[list.Count - 1].MathOperation == MathOperations.Equal)
+            {
+                listToCount.RemoveAt(list.Count - 1);
+            }
 
             foreach (var operation in Operation.ByPriority)
             {
                 var i = listToCount.FindIndex(item => item.Value == operation.Symbol);
-                while (i > -1)
+                while (i > 0)
                 {
-                    double argument1;
-                    double argument2;
-                    bool argument1Succes = double.TryParse(listToCount[i - 1].Value, out argument1);
-                    bool argument2Succes = double.TryParse(listToCount[i + 1].Value, out argument2);
-                    if (argument1Succes && argument2Succes)
+                    double argument1 = (double)listToCount[i - 1].NumberValue;
+                    double argument2 = (double)listToCount[i + 1].NumberValue;
+                    double result;
+                    try
                     {
-                        double result = operation.Perform(argument1, argument2);
-
+                        result = operation.Perform(argument1, argument2);
                         listToCount.RemoveRange(i - 1, 3);
-                        listToCount.Insert(i - 1, new StringPart(StringPartType.Number, result.ToString()));
+                        StringPart newValue = new StringPart(StringPartType.Number, result.ToString());
+                        newValue.NumberValue = result;
+                        listToCount.Insert(i - 1, newValue);
+
                         i = listToCount.FindIndex(item => item.Value == operation.Symbol);
                     }
-                    else
+                    catch (DivideByZeroException ex)
                     {
-                        throw new FormatException(
-                            $"Invalid number: '{(argument1Succes ? listToCount[i + 1].Value : listToCount[i - 1].Value)}'"
-);
+                        Log.Error($"Count method: {ex.Message}");
+                        Program.LogToFile($"Count method: {ex.Message}", LogLevels.Error);
+                        break;
+                        throw;
                     }
-
+                    catch (Exception ex)
+                    {
+                        Log.Error($"Count method: {ex.Message}");
+                        Program.LogToFile($"Count method: {ex.Message}", LogLevels.Error);
+                        throw;
+                    }
                 }
             }
-            if (listToCount.Count > 0)
+            if (listToCount.Count == 1)
             {
-                double result;
-                if (double.TryParse(listToCount[0].Value, out result))
-                {
-                    return result.ToString();
-                }
-                throw new FormatException($"Invalid final result: '{listToCount[0].Value}'");
+                return (double)listToCount[0].NumberValue;
             }
             throw new InvalidOperationException("No result produced by the calculation.");
 
         }
 
-        public static void DisplayResult(string result)
+        public static void DisplayResult(double result)
         {
             Console.WriteLine(new string('-', 40));
             Console.Write("Result: ");

@@ -1,5 +1,6 @@
 ﻿
 using ConsoleCalc.Enums;
+using ConsoleCalc.Setting;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 
@@ -7,8 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace ConsoleCalc;
 
-public record ColorSchema(ConsoleColor messageColor = ConsoleColor.White, ConsoleColor stringBeforeColor = ConsoleColor.Green, ConsoleColor targetCharColor = ConsoleColor.Red);
-public record ColoredIssues(List<ValidationError> issues, ColorSchema schema);
+public record ColoredIssues(List<ValidationError> issues, ValidationErrorSetting validationErrorSetting);
 internal class Validator
 {
     private static readonly Dictionary<ValidationErrorType, string> Messages =
@@ -92,19 +92,19 @@ internal class Validator
             Console.WriteLine(" It looks like the input you provided isn't valid. Please double-check the format and try again.");
             foreach (var issue in coloredIssues.issues)
             {
-                displayMessage(issue, coloredIssues.schema);
+                displayMessage(issue, coloredIssues.validationErrorSetting);
             }
             Console.WriteLine(new string('-', 40));
         }
     }
 
-    public static void displayMessage(ValidationError issue, ColorSchema schema)
+    public static void displayMessage(ValidationError issue, ValidationErrorSetting validationErrorSetting)
     {
-        Console.ForegroundColor = schema.messageColor;
+        Console.ForegroundColor = validationErrorSetting.MessageColor;
         Console.Write("\t - " + Messages[issue.ValidationErrorType]);
-        Console.ForegroundColor = schema.stringBeforeColor;
+        Console.ForegroundColor = validationErrorSetting.StringBeforeColor;
         Console.Write(issue.StringBefore);
-        Console.ForegroundColor = schema.targetCharColor;
+        Console.ForegroundColor = validationErrorSetting.TargetCharColor;
         Console.WriteLine(issue.TargetValue);
         Console.ResetColor();
     }

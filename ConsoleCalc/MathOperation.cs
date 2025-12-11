@@ -1,5 +1,5 @@
-﻿using System.Runtime.CompilerServices;
-using ConsoleCalc.Enums;
+﻿using ConsoleCalc.Enums;
+using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("ConsoleCalc.Test")]
 
