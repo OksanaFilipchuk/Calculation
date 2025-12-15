@@ -1,13 +1,13 @@
-﻿using ConsoleCalc.Enums;
+﻿using Calculator.Logic.Enums;
 using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("ConsoleCalc.Test")]
 
-namespace ConsoleCalc;
+namespace Calculator.Logic;
 
 public record MathOperation(string Symbol, int Priority, Func<double, double, double> Perform);
 
-internal class Operation
+public class Operation
 {
     public static readonly MathOperation Add = new(getSymbol(MathOperations.Add), 3, (x, y) => x + y);
     public static readonly MathOperation Subtract = new(getSymbol(MathOperations.Substract), 4, (x, y) => x - y);

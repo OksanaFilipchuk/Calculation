@@ -1,6 +1,6 @@
 ﻿namespace ConsoleCalc.Enums
 {
-    internal enum LogLevels
+    public enum LogLevels
     {
         Error,
         Warning,
