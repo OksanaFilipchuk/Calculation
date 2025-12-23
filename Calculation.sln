@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculator.Logic.Test", "Co
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculator.Logic", "Calculator.Logic\Calculator.Logic.csproj", "{81A49FE1-F8B5-4E21-9EC7-42A9EA59612E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplication", "WebApplication1\WebApplication.csproj", "{DFE7A2EB-0C96-46DF-8F25-5F35B0B2060C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplication", "WebApplication3\WebApplication.csproj", "{1E1D0256-D56D-4D9A-8818-ED6A7897530F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,10 +29,10 @@ Global
 		{81A49FE1-F8B5-4E21-9EC7-42A9EA59612E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{81A49FE1-F8B5-4E21-9EC7-42A9EA59612E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{81A49FE1-F8B5-4E21-9EC7-42A9EA59612E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{DFE7A2EB-0C96-46DF-8F25-5F35B0B2060C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DFE7A2EB-0C96-46DF-8F25-5F35B0B2060C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DFE7A2EB-0C96-46DF-8F25-5F35B0B2060C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DFE7A2EB-0C96-46DF-8F25-5F35B0B2060C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E1D0256-D56D-4D9A-8818-ED6A7897530F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E1D0256-D56D-4D9A-8818-ED6A7897530F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E1D0256-D56D-4D9A-8818-ED6A7897530F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E1D0256-D56D-4D9A-8818-ED6A7897530F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
