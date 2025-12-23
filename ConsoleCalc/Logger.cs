@@ -34,7 +34,5 @@ public class Logger
             .WriteTo.File(infoPath, restrictedToMinimumLevel: LogEventLevel.Information)
             .WriteTo.File(errorPath, restrictedToMinimumLevel: LogEventLevel.Error)
             .CreateLogger();
-
-        var time = DateTime.Parse();
     }
 }

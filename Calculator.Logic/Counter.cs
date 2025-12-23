@@ -3,9 +3,9 @@ using Serilog;
 
 namespace Calculator.Logic;
 
-internal class Counter
+public class Counter
 {
-    internal static double Count(List<StringPart> list)
+    public static double Count(List<StringPart> list)
     {
         Log.Information("The count method started");
         //Logger.LogToFile($"The count method started", LogLevels.Info);
