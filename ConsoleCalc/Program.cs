@@ -31,62 +31,18 @@ internal class Program
             string inputString = Console.ReadLine();
             Log.Information($"Received input {inputString}");
             Logger.LogToFile($"Received input {inputString}", LogLevels.Info);
-            List<StringPart> parsed = [];
-            try
+            var result = InputProcessor.Process(inputString);
+            if (result.Value != null)
             {
-                parsed = Parser.Parse(inputString!);
-            }
-            catch (Exception e)
-            {
-                Log.Error(e.Message);
-                Logger.LogToFile(e.Message, LogLevels.Error);
+                VisualisationService.DisplayResult(result.Value);
             }
 
-            string parsedString = Parser.FromListToString(parsed);
-            if (parsedString.Length > 0)
+            if (result.Issues.Count > 0)
             {
-                Console.WriteLine("Your expression:");
-                Console.WriteLine(parsedString);
-            }
-            else
-            {
-                Log.Information($"Parsed string:  {parsedString}");
-                Logger.LogToFile($"Parsed string:  {parsedString}", LogLevels.Info);
-                Console.WriteLine("Your expression is empty");
+                VisualisationService.DisplayIssues(new ColoredIssues(result.Issues, validationErrorSetting as ValidationErrorSetting));
             }
 
 
-            Log.Information($"Parsed string:  {parsedString}");
-            Logger.LogToFile($"Parsed string:  {parsedString}", LogLevels.Info);
-
-            List<ValidationError> issues = Validator.Validate(parsed);
-            if (issues.Count > 0)
-            {
-                Log.Warning("Validation issues found");
-                Logger.LogToFile("Validation issues found", LogLevels.Warning);
-
-                VisualisationService.DisplayIssues(new ColoredIssues(issues, validationErrorSetting as ValidationErrorSetting));
-                Log.Information("The issues have been displayed");
-                Logger.LogToFile("The issues have been displayed", LogLevels.Info);
-            }
-            else
-            {
-                Log.Information("No validation issues found");
-                Logger.LogToFile("No validation issues found", LogLevels.Info);
-
-                try
-                {
-                    double result = Counter.Count(parsed);
-                    VisualisationService.DisplayResult(result);
-                }
-                catch (Exception e)
-                {
-                    Console.WriteLine(e.Message);
-                    Log.Error(e.Message);
-                    Logger.LogToFile(e.Message, LogLevels.Error);
-                }
-
-            }
             if (commonSetting.AutomaticalyRunNextCalculation)
             {
                 isRunning = true;
