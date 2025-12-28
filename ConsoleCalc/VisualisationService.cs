@@ -1,6 +1,8 @@
 ﻿using Calculator.Logic;
 using Calculator.Logic.Enums;
 using ConsoleCalc.Setting;
+using Serilog;
+using Logging;
 
 namespace ConsoleCalc;
 
@@ -33,13 +35,15 @@ public class VisualisationService
             Console.WriteLine(" It looks like the input you provided isn't valid. Please double-check the format and try again.");
             foreach (var issue in coloredIssues.issues)
             {
-                displayMessage(issue, coloredIssues.validationErrorSetting);
+                DisplayMessage(issue, coloredIssues.validationErrorSetting);
             }
             Console.WriteLine(new string('-', 40));
+            //Log.Information("The issues have been displayed");
+            Logger.Info("The issues have been displayed");
         }
     }
 
-    public static void displayMessage(ValidationError issue, ValidationErrorSetting validationErrorSetting)
+    private static void DisplayMessage(ValidationError issue, ValidationErrorSetting validationErrorSetting)
     {
         Console.ForegroundColor = validationErrorSetting.MessageColor;
         Console.Write("\t - " + Messages[issue.ValidationErrorType]);

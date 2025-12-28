@@ -1,4 +1,5 @@
 ﻿using Calculator.Logic.Enums;
+using Logging;
 using Serilog;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -13,8 +14,8 @@ public class Parser
     public static List<StringPart> Parse(string inputString)
     {
         inputString = inputString ?? "";
-        Log.Information($"The parse method started");
-        //Program.LogToFile($"The parse method started", LogLevels.Info);
+        //Log.Information($"The parse method started");
+        Logger.Info("The parse method started");
         List<StringPart> CharList = new List<StringPart>();
         StringBuilder acc = new StringBuilder();
 

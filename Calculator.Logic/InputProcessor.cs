@@ -1,4 +1,5 @@
 ﻿using Calculator.Logic.Models;
+using Logging;
 using Serilog;
 
 namespace Calculator.Logic;
@@ -15,20 +16,20 @@ public class InputProcessor
         catch (Exception e)
         {
             //Log.Error(e.Message);
-            //Logger.LogToFile(e.Message, LogLevels.Error);
+            Logger.Error(e.Message);
         }
         string parsedString = Parser.FromListToString(parsed);
 
         List<ValidationError> issues = Validator.Validate(parsed);
         if (issues.Count > 0)
         {
-            Log.Warning("Validation issues found");
-            //Logger.LogToFile("Validation issues found", LogLevels.Warning);
+            //Log.Warning("Validation issues found");
+            Logger.Warning("Validation issues found");
         }
         else
         {
-            Log.Information("No validation issues found");
-            //Logger.LogToFile("No validation issues found", LogLevels.Info);
+            //Log.Information("No validation issues found");
+            Logger.Info("No validation issues found");
         }
 
         double result = 0;
@@ -39,7 +40,7 @@ public class InputProcessor
         catch (Exception e)
         {
             //Log.Error(e.Message);
-            //Logger.LogToFile(e.Message, LogLevels.Error);
+            Logger.Error(e.Message);
         }
 
         return new Result

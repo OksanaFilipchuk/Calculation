@@ -1,5 +1,6 @@
 ﻿using Calculator.Logic.Enums;
 using Serilog;
+using Logging;
 
 namespace Calculator.Logic;
 
@@ -7,8 +8,8 @@ public class Counter
 {
     public static double Count(List<StringPart> list)
     {
-        Log.Information("The count method started");
-        //Logger.LogToFile($"The count method started", LogLevels.Info);
+        //Log.Information("The count method started");
+        Logger.Info("The count method started");
         var listToCount = new List<StringPart>(list);
         if (list[list.Count - 1].MathOperation == MathOperations.Equal)
         {
@@ -36,14 +37,14 @@ public class Counter
                 catch (DivideByZeroException ex)
                 {
                     //Log.Error($"Count method: {ex.Message}");
-                    //LogToFile($"Count method: {ex.Message}", LogLevels.Error);
+                    Logger.Error($"Count method: {ex.Message}");
                     break;
                     throw;
                 }
                 catch (Exception ex)
                 {
                     //Log.Error($"Count method: {ex.Message}");
-                    //LogToFile($"Count method: {ex.Message}", LogLevels.Error);
+                    Logger.Error($"Count method: {ex.Message}");
                     throw;
                 }
             }
