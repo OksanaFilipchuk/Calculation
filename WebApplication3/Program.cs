@@ -1,5 +1,7 @@
-using WebApplication3.Models;
+using Logging;
 using Microsoft.EntityFrameworkCore;
+using WebApplication.Models;
+
 
 namespace WebApplication;
 
@@ -13,7 +15,18 @@ public class Program
 
         builder.Services.AddControllers();
         builder.Services.AddDbContext<Context>(opt => opt.UseInMemoryDatabase("ResultsList"));
-
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("AngularDev",
+                policy =>
+                {
+                    policy
+                        .WithOrigins("http://localhost:4200")
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+        });
+        //builder.Services.AddSingleton<IAppLogger, Logger>();
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
@@ -23,6 +36,7 @@ public class Program
         app.UseAuthorization();
 
 
+        app.UseCors("AngularDev");
         app.MapControllers();
 
         app.Run();

@@ -1,4 +1,4 @@
-﻿namespace WebApplication3.Models;
+﻿namespace WebApplication.Models;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +8,5 @@ public class Context : DbContext
         : base(options)
     {
     }
-
-    public DbSet<Result> Results { get; set; } = null!;
+    public DbSet<ResultEntity> Results { get; set; } = null!;
 }
