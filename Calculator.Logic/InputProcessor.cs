@@ -6,7 +6,7 @@ namespace Calculator.Logic;
 
 public class InputProcessor
 {
-    public static Result Process(string input)
+    public static CalculationResult Process(string input)
     {
         List<StringPart> parsed = [];
         try
@@ -43,7 +43,7 @@ public class InputProcessor
             Logger.Error(e.Message);
         }
 
-        return new Result
+        return new CalculationResult
         {
             Value = result,
             Expression = parsedString,

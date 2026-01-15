@@ -1,4 +1,4 @@
-﻿namespace ConsoleCalc.Setting;
+﻿namespace Setting;
 
 internal class FileSystem : IFileSystem
 {

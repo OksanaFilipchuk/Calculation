@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace ConsoleCalc.Setting
+namespace Setting
 {
     public abstract class BaseSetting<T> where T : BaseSetting<T>
     {
@@ -68,7 +68,7 @@ namespace ConsoleCalc.Setting
                 new JsonStringEnumConverter() }
             };
 
-            string jsonString = JsonSerializer.Serialize(this, this.GetType(), options);
+            string jsonString = JsonSerializer.Serialize(this, GetType(), options);
             _fileSystem.WriteAllText(getFullPath(), jsonString);
         }
 

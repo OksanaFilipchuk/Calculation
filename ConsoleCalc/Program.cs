@@ -1,6 +1,6 @@
 ﻿using Calculator.Logic;
 using ConsoleCalc;
-using ConsoleCalc.Setting;
+using Setting;
 using Logging;
 using Logging.Enums;
 
@@ -12,7 +12,7 @@ internal class Program
 
         var commonSetting = (CommonSetting)new CommonSetting().Load();
         commonSetting.Save();
-        commonSetting.Apply();
+        ApplySettings(commonSetting);
 
         var separatorSettings = (SeparatorSettings)new SeparatorSettings().Load();
         separatorSettings.Save();
@@ -63,6 +63,28 @@ internal class Program
             }
 
         }
+    }
+
+    private static void ApplySettings(CommonSetting commonSetting)
+    {
+        Console.Title = commonSetting.WindowTitle;
+        Console.BackgroundColor = GetConsoleColor(commonSetting.BackgroundColor);
+        Console.CursorVisible = commonSetting.CursorVisible;
+        Console.Clear();
+    }
+
+    private static ConsoleColor GetConsoleColor(string hex)
+    {
+        return hex.ToUpper() switch
+        {
+            "#FF0000" => ConsoleColor.Red,
+            "#00FF00" => ConsoleColor.Green,
+            "#0000FF" => ConsoleColor.Blue,
+            "#FFFF00" => ConsoleColor.Yellow,
+            "#000000" => ConsoleColor.Black,
+            "#FFFFFF" => ConsoleColor.White,
+            _ => ConsoleColor.DarkBlue
+        };
     }
 
 

@@ -1,4 +1,4 @@
-﻿using ConsoleCalc.Setting;
+﻿using Setting;
 using NSubstitute;
 using System.Text.Json;
 using System.Text.Json.Serialization;

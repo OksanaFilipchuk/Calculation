@@ -1,7 +1,6 @@
 ﻿using Calculator.Logic;
 using Calculator.Logic.Enums;
-using ConsoleCalc.Setting;
-using Serilog;
+using Setting;
 using Logging;
 
 namespace ConsoleCalc;

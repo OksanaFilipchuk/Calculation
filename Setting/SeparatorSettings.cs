@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace ConsoleCalc.Setting
+namespace Setting
 {
     public class SeparatorSettings : BaseSetting<SeparatorSettings>
     {

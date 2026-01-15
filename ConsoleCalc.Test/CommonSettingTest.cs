@@ -1,4 +1,4 @@
-﻿using ConsoleCalc.Setting;
+﻿using Setting;
 using NSubstitute;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -36,7 +36,7 @@ namespace ConsoleCalc.Test
             var sut = new CommonSetting(fileSystem: fileSystem)
             {
                 WindowTitle = "UserCalculator",
-                BackgroundColor = ConsoleColor.Red,
+                BackgroundColor = "#FF0000",
                 AutomaticalyRunNextCalculation = false,
                 CursorVisible = true
             };
@@ -112,7 +112,7 @@ namespace ConsoleCalc.Test
             var sut = new CommonSetting(fileSystem);
 
             fileSystem.Exists(Arg.Any<string>()).Returns(true);
-            fileSystem.ReadAllText(Arg.Any<string>()).Returns("{\"WindowTitle\":\"UserCalculator\",\"CursorVisible\":true,\"AutomaticalyRunNextCalculation\":false,\"BackgroundColor\":\"Red\", \"Additional\": \"AdditionalValue\"}");
+            fileSystem.ReadAllText(Arg.Any<string>()).Returns("{\"WindowTitle\":\"UserCalculator\",\"CursorVisible\":true,\"AutomaticalyRunNextCalculation\":false,\"BackgroundColor\":\"#FF0000\", \"Additional\": \"AdditionalValue\"}");
 
             // ACT
             var result = sut.Load() as CommonSetting;
@@ -123,7 +123,7 @@ namespace ConsoleCalc.Test
             fileSystem.Received(1).ReadAllText(Arg.Any<string>());
             Assert.NotSame(result, sut);
             Assert.Equal(result.WindowTitle, "UserCalculator");
-            Assert.Equal(result.BackgroundColor, ConsoleColor.Red);
+            Assert.Equal(result.BackgroundColor, "#FF0000");
             Assert.Equal(result.AutomaticalyRunNextCalculation, false);
             Assert.Equal(result.CursorVisible, true);
         }

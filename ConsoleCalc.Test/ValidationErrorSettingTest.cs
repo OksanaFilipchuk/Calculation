@@ -1,5 +1,5 @@
 ﻿namespace ConsoleCalc.Test;
-using ConsoleCalc.Setting;
+using Setting;
 
 using NSubstitute;
 using System.Text.Json;

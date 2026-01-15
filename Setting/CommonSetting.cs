@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace ConsoleCalc.Setting
+namespace Setting
 
 {
     public class CommonSetting : BaseSetting<CommonSetting>
@@ -9,12 +9,13 @@ namespace ConsoleCalc.Setting
         IFileSystem _fileSystem { get; }
 
 
-        public CommonSetting(string windowTitle = "Calculator", bool cursorVisible = true, bool automaticalyRunNextCalculation = false, ConsoleColor backgroundColor = ConsoleColor.Black) : base(new FileSystem())
+        public CommonSetting(string windowTitle = "Calculator", bool cursorVisible = true, bool automaticalyRunNextCalculation = false, string backgroundColor = "#000000", string primaryColor = "#89CFF0", string textColor = "#ffffff") : base(new FileSystem())
         {
             WindowTitle = windowTitle;
             CursorVisible = cursorVisible;
             AutomaticalyRunNextCalculation = automaticalyRunNextCalculation;
             BackgroundColor = backgroundColor;
+            PrimaryColor = primaryColor;
         }
 
         [JsonConstructor]
@@ -28,15 +29,11 @@ namespace ConsoleCalc.Setting
         public string WindowTitle { get; set; } = "Calculator";
         public bool CursorVisible { get; set; } = true;
         public bool AutomaticalyRunNextCalculation { get; set; } = false;
-        public ConsoleColor BackgroundColor { get; set; } = ConsoleColor.Black;
+        public string BackgroundColor { get; set; } = "#000000";
+        public string PrimaryColor { get; set; } = "#89CFF0";
+        public string TextColor { get; set; } = "#ffffff";
 
-        public override void Apply()
-        {
-            Console.Title = WindowTitle;
-            Console.BackgroundColor = BackgroundColor;
-            Console.CursorVisible = CursorVisible;
-            Console.Clear();
-        }
+
 
     }
 }

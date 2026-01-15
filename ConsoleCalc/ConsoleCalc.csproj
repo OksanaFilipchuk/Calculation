@@ -17,6 +17,7 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\Calculator.Logic\Calculator.Logic.csproj" />
 	  <ProjectReference Include="..\Logging\Logging.csproj" />
+	  <ProjectReference Include="..\Setting\Setting.csproj" />
 	</ItemGroup>
 	
 	

@@ -1,6 +1,6 @@
 ﻿namespace Calculator.Logic.Models;
 
-public class Result
+public class CalculationResult
 {
     public bool IsSuccess { get; set; }
     public double Value { get; set; }
