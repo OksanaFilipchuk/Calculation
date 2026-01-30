@@ -14,7 +14,8 @@ public class Program
         // Add services to the container.
 
         builder.Services.AddControllers();
-        builder.Services.AddDbContext<Context>(opt => opt.UseInMemoryDatabase("ResultsList"));
+        builder.Services.AddDbContext<Context>(opt => opt.UseSqlServer(
+            builder.Configuration.GetConnectionString("DefaultConnection")));
         builder.Services.AddCors(options =>
         {
             options.AddPolicy("AngularDev",
