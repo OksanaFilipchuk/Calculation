@@ -1,8 +1,9 @@
-﻿using Calculator.Logic;
+﻿using AutoMapper;
+using Calculator.Logic;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebApplication.DTO;
 using WebApplication.Extentions;
-using WebApplication.Mappers;
 using WebApplication.Models;
 
 namespace WebApplication.Controllers;
@@ -12,9 +13,11 @@ namespace WebApplication.Controllers;
 public class ComputationController : ControllerBase
 {
     private readonly Context _context;
+    private readonly IMapper _mapper;
 
-    public ComputationController(Context context)
+    public ComputationController(Context context, IMapper mapper)
     {
+        _mapper = mapper;
         _context = context;
     }
 
@@ -90,7 +93,8 @@ public class ComputationController : ControllerBase
 
 
         await _context.SaveChangesAsync();
-        return Ok(entityComputation);
+        var dto = _mapper.Map<ComputationDTO>(entityComputation);
+        return Ok(dto);
     }
 
 
@@ -99,18 +103,6 @@ public class ComputationController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<List<SessionModel>>> GetResults()
     {
-        //var results = await _context.ComputationResults
-        //      .OrderBy(r => r.SessionId)
-        //      .ThenBy(r => r.CreatedAt)
-        //      .ToListAsync();
-
-
-        //var groupedResults = results
-        //    .GroupBy(r => r.SessionId)
-        //    .Select(g => g.ToList())
-        //    .ToList();
-
-        //return groupedResults;
         var results = await _context.Sessions
             .Include(s => s.Computations)
             .ToListAsync();

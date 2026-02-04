@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebApplication.DTO;
 using WebApplication.Models;
 
 namespace WebApplication.Controllers;
@@ -10,9 +12,11 @@ public class SessionController : ControllerBase
 {
 
     private readonly Context _context;
+    private readonly IMapper _mapper;
 
-    public SessionController(Context context)
+    public SessionController(Context context, IMapper mapper)
     {
+        _mapper = mapper;
         _context = context;
     }
 
@@ -29,7 +33,7 @@ public class SessionController : ControllerBase
         try
         {
             await _context.SaveChangesAsync();
-            return Ok(session);
+            return Ok(_mapper.Map<SessionDTO>(session));
 
         }
         catch (Exception e)
@@ -63,7 +67,7 @@ public class SessionController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<ActionResult<SessionModel>> UpdateSession(Guid id, [FromBody] NewSessionDTO newSession)
+    public async Task<ActionResult<SessionDTO>> UpdateSession(Guid id, [FromBody] NewSessionDTO newSession)
     {
 
         var session = await _context.Sessions
@@ -74,7 +78,9 @@ public class SessionController : ControllerBase
         }
         session.Name = newSession.Name;
         await _context.SaveChangesAsync();
-        return session;
+
+        var dto = _mapper.Map<SessionDTO>(session);
+        return dto;
     }
 }
 

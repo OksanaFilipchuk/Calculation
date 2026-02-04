@@ -1,14 +1,13 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WebApplication.Models
+namespace WebApplication.Models;
+
+public class SessionModel
 {
-    public class SessionModel
-    {
-        [Key]
-        public Guid Id { get; set; } = Guid.NewGuid();
-        public List<ComputationModel> Computations { get; set; } = new List<ComputationModel>();
-        [Required]
-        public string Name { get; set; }
-        public int NextPosition { get; set; } = 0;
-    }
+    [Key]
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public List<ComputationModel> Computations { get; set; } = new List<ComputationModel>();
+    [Required]
+    public string Name { get; set; }
+    public int NextPosition { get; set; } = 0;
 }
