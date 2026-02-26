@@ -9,5 +9,4 @@ public class ValidationErrorSettingEntity
     public string MessageColor { get; set; }
     public string StringBeforeColor { get; set; }
     public string TargetCharColor { get; set; }
-    }
 }

@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using WebApplication.DTO;
+using DTOs.DTO;
 using WebApplication.Models;
 
 namespace WebApplication.Controllers;

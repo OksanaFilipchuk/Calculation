@@ -1,6 +1,6 @@
 ﻿using Calculator.Logic;
 
-namespace WebApplication.DTO;
+namespace DTOs.DTO;
 
 public class ComputationDTO
 {

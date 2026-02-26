@@ -1,11 +1,10 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using WebApplication.Models;
 
-namespace WebApplication.DTO;
+namespace DTOs.DTO;
 
 public class SessionDTO
 {
     public Guid Id { get; set; } = Guid.NewGuid();
-    public List<ComputationModel> Computations { get; set; } = new List<ComputationModel>();
+    public List<ComputationDTO> Computations { get; set; } = new List<ComputationDTO>();
     public string Name { get; set; }
 }

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WebApplication.DTO;
+namespace DTOs.DTO;
 
 public class NewPositionDTO
 {

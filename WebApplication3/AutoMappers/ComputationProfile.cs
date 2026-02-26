@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using WebApplication.Models;
-using WebApplication.DTO;
+using DTOs.DTO;
 
 public class ComputationProfile : Profile
 {
