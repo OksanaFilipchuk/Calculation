@@ -37,6 +37,11 @@ public class InputProcessor
         {
             result = Counter.Count(parsed);
         }
+        catch (DivideByZeroException e) 
+        { 
+            Logger.Error(e.Message);
+            issues.Add(new ValidationError(Enums.ValidationErrorType.InvalidOperation));
+        }
         catch (Exception e)
         {
             //Log.Error(e.Message);

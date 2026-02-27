@@ -14,7 +14,7 @@ public class ValidationError
     public ValidationErrorType ValidationErrorType { get; set; }
 
 
-    public ValidationError(ValidationErrorType validationErrorType, string targetValue, string stringBefore = "")
+    public ValidationError(ValidationErrorType validationErrorType, string targetValue = "", string stringBefore = "")
     {
         TargetValue = targetValue;
         StringBefore = stringBefore;

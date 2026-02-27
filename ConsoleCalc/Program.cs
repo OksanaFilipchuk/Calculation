@@ -30,7 +30,7 @@ internal class Program
             string inputString = Console.ReadLine();
             Logger.LogToFile($"Received input {inputString}", LogLevels.Info);
             var result = InputProcessor.Process(inputString);
-            if (result.Value != null)
+            if (result.IsSuccess)
             {
                 VisualisationService.DisplayResult(result.Value);
             }
@@ -75,16 +75,36 @@ internal class Program
 
     private static ConsoleColor GetConsoleColor(string hex)
     {
-        return hex.ToUpper() switch
-        {
-            "#FF0000" => ConsoleColor.Red,
-            "#00FF00" => ConsoleColor.Green,
-            "#0000FF" => ConsoleColor.Blue,
-            "#FFFF00" => ConsoleColor.Yellow,
-            "#000000" => ConsoleColor.Black,
-            "#FFFFFF" => ConsoleColor.White,
-            _ => ConsoleColor.DarkBlue
-        };
+        ConsoleColor color;
+
+        switch (hex.ToUpper()) {
+            case "#FF0000": color = ConsoleColor.Red;
+                break;
+            case "#00FF00": color = ConsoleColor.Green;
+                break;
+            case "#0000FF": color = ConsoleColor.Blue;
+                break;
+            case "#FFFF00": color = ConsoleColor.Yellow;
+                break;
+            case "#000000": color = ConsoleColor.Black;
+                break;
+            case "#FFFFFF": color = ConsoleColor.White;
+                break;
+            default: color = ConsoleColor.DarkBlue;
+                break;
+
+        }
+        return color;
+        //return hex.ToUpper() switch
+        //{
+        //    "#FF0000" => ConsoleColor.Red,
+        //    "#00FF00" => ConsoleColor.Green,
+        //    "#0000FF" => ConsoleColor.Blue,
+        //    "#FFFF00" => ConsoleColor.Yellow,
+        //    "#000000" => ConsoleColor.Black,
+        //    "#FFFFFF" => ConsoleColor.White,
+        //    _ => ConsoleColor.DarkBlue
+        //};
     }
 
 

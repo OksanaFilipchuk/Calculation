@@ -27,17 +27,4 @@ public class Logger
         LogToFile(message, LogLevels.Warning);
     }
 
-    //public static void ConfigSerilog()
-    //{
-    //    if (!Directory.Exists(logDirectoryName))
-    //        Directory.CreateDirectory("logs");
-
-    //    var infoPath = Path.Combine(logDirectoryName, "info-log.txt");
-    //    var errorPath = Path.Combine(logDirectoryName, "error-log.txt");
-
-    //    Log.Logger = new LoggerConfiguration()
-    //        .WriteTo.File(infoPath, restrictedToMinimumLevel: LogEventLevel.Information)
-    //        .WriteTo.File(errorPath, restrictedToMinimumLevel: LogEventLevel.Error)
-    //        .CreateLogger();
-    //}
 }

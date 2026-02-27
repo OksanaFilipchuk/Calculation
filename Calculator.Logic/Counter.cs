@@ -38,7 +38,7 @@ public class Counter
                 {
                     //Log.Error($"Count method: {ex.Message}");
                     Logger.Error($"Count method: {ex.Message}");
-                    break;
+        
                     throw;
                 }
                 catch (Exception ex)

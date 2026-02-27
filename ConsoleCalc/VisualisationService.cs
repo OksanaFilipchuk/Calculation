@@ -15,6 +15,7 @@ public class VisualisationService
         [ValidationErrorType.InvalidOrder] = "Invalid order of symbols: ",
         [ValidationErrorType.InvalidNumber] = "Invalid number: ",
         [ValidationErrorType.InvalidCharacter] = "Invalid character: ",
+        [ValidationErrorType.InvalidOperation] = "Invalid operation: dividing by zero",
     };
     public static void DisplayResult(double result)
     {

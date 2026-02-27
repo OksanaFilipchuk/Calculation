@@ -9,5 +9,6 @@ public enum ValidationErrorType
 {
     InvalidNumber,
     InvalidOrder,
-    InvalidCharacter
+    InvalidCharacter,
+    InvalidOperation
 }
