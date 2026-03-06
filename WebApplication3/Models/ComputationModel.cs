@@ -11,7 +11,7 @@ public class ComputationModel
     public Guid SessionId { get; set; }
 
     public bool IsSuccess { get; set; }
-    public double Value { get; set; }
+    public double? Value { get; set; }
     public string Expression { get; set; }
 
     [NotMapped]

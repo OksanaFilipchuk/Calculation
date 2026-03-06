@@ -1,8 +1,9 @@
 ﻿using AutoMapper;
 using Calculator.Logic;
+using DTOs.DTO;
+using Logging;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using DTOs.DTO;
 using WebApplication.Extentions;
 using WebApplication.Models;
 
@@ -25,8 +26,11 @@ public class ComputationController : ControllerBase
     [HttpPost("calculate")]
     public async Task<IActionResult> Calculate([FromBody] NewCalculationDTO newCalculation)
     {
-        if (string.IsNullOrWhiteSpace(newCalculation.Expression))
+        var FSLogger = new FileStreamLogger();
+        if (string.IsNullOrWhiteSpace(newCalculation.Expression)) {
+            FSLogger.Error("ComputationController: calculate -  Expression is required");
             return BadRequest("Expression is required");
+        }
 
         var result = InputProcessor.Process(newCalculation.Expression);
         ComputationModel entityComputation;
@@ -35,14 +39,14 @@ public class ComputationController : ControllerBase
 
         if (string.IsNullOrWhiteSpace(newCalculation.SessionId))
         {
-
-
+            FSLogger.Info("ComputationController: calculate -  Empty SessionIdprovided");
             session = new SessionModel();
             if (!string.IsNullOrWhiteSpace(newCalculation.SessionName))
             {
                 var isSessionWithName = await _context.Sessions.AnyAsync(s => s.Name == newCalculation.SessionName);
                 if (isSessionWithName)
                 {
+                    FSLogger.Error("ComputationController: calculate - Session with the provided name already exists");
                     return BadRequest("Session with the provided name already exists");
                 }
             }
@@ -70,13 +74,17 @@ public class ComputationController : ControllerBase
         {
             var parsed = Guid.TryParse(newCalculation.SessionId.Trim(), out var incomingSessionId);
 
-            if (!parsed)
+            if (!parsed) {
+                FSLogger.Error("ComputationController: calculate -  Invalid SessionId provided");
                 return BadRequest("Invalid Session Id");
+            }
+
 
             var sessionFromDB = await _context.Sessions.FindAsync(incomingSessionId);
 
             if (sessionFromDB == null)
             {
+                FSLogger.Error("ComputationController: calculate -  SessionId not found in DB");
                 return NotFound();
             }
             else
@@ -90,10 +98,9 @@ public class ComputationController : ControllerBase
 
         }
 
-
-
         await _context.SaveChangesAsync();
         var dto = _mapper.Map<ComputationDTO>(entityComputation);
+        FSLogger.Dispose();
         return Ok(dto);
     }
 
@@ -139,7 +146,7 @@ public class ComputationController : ControllerBase
         var result = InputProcessor.Process(newCalculation.Expression);
 
         itemToUpdate.Expression = newCalculation.Expression;
-        itemToUpdate.Value = result.Value;
+        itemToUpdate.Value = result.Value.Value;
         itemToUpdate.IsSuccess = result.IsSuccess;
         itemToUpdate.EditedAt = DateTime.Now;
 
