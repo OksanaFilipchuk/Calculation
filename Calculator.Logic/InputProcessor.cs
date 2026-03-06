@@ -50,7 +50,7 @@ public class InputProcessor
 
         return new CalculationResult
         {
-            Value = result,
+            Value = issues.Count == 0 ? result : null,
             Expression = parsedString,
             Issues = issues,
             IsSuccess = issues.Count == 0

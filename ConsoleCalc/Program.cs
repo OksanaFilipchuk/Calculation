@@ -3,10 +3,14 @@ using ConsoleCalc;
 using Setting;
 using Logging;
 using Logging.Enums;
+using Calculator.Logic.Models;
+using Calculator.Logic.Comparers;
 
 
 internal class Program
 {
+    private static List<CalculationResult> CalculationHistory = new List<CalculationResult>();
+    private static int CalculationHistoryLimit = 20;
     private static void Main(string[] args)
     {
 
@@ -30,9 +34,14 @@ internal class Program
             string inputString = Console.ReadLine();
             Logger.LogToFile($"Received input {inputString}", LogLevels.Info);
             var result = InputProcessor.Process(inputString);
+            if (CalculationHistory.Count > CalculationHistoryLimit)
+            {
+                CalculationHistory.RemoveAt(0);
+            }
+            CalculationHistory.Add(result);
             if (result.IsSuccess)
             {
-                VisualisationService.DisplayResult(result.Value);
+                VisualisationService.DisplayResult(result.Value.Value);
             }
 
             if (result.Issues.Count > 0)
@@ -48,8 +57,27 @@ internal class Program
             else
             {
                 Console.WriteLine("Press 'y' to continue. Press any another key to exit");
-                string runNext = Console.ReadLine().ToLower();
-                isRunning = runNext == "y";
+                var key = Console.ReadKey(true).KeyChar;
+                isRunning = key == 'y' || key == 'Y';
+            }
+            Console.WriteLine("Press 'h' to see last calculations.");
+            Console.WriteLine("Press 's' to see sorted last calculations by result value.");
+            Console.WriteLine("Press 'i' to see sorted last calculations by number of issues.");
+            var keyChar = Console.ReadKey(true).KeyChar;
+            if (keyChar == 'h' || keyChar == 'H') {
+                VisualisationService.DisplayCalculationHistory(CalculationHistory);
+            }
+            if (keyChar == 's' || keyChar == 'S')
+            {
+                var sortedHistory = new List<CalculationResult>(CalculationHistory);
+                sortedHistory.Sort();
+                VisualisationService.DisplayCalculationHistory(sortedHistory);
+            }
+            if (keyChar == 'i' || keyChar == 'I')
+            {
+                var sortedHistory = new List<CalculationResult>(CalculationHistory);
+                sortedHistory.Sort(new IssuesCountComparer());
+                VisualisationService.DisplayCalculationHistory(sortedHistory);
             }
 
             if (isRunning)

@@ -1,7 +1,8 @@
 ﻿using Calculator.Logic;
 using Calculator.Logic.Enums;
-using Setting;
+using Calculator.Logic.Models;
 using Logging;
+using Setting;
 
 namespace ConsoleCalc;
 
@@ -40,6 +41,21 @@ public class VisualisationService
             Console.WriteLine(new string('-', 40));
             //Log.Information("The issues have been displayed");
             Logger.Info("The issues have been displayed");
+        }
+    }
+    public static void DisplayCalculationHistory(List<CalculationResult> CalculationHistory)
+    {
+        foreach (var item in CalculationHistory)
+        {
+            Console.Write($" - Expression: {item.Expression} ");
+            if (item.IsSuccess)
+            {
+                Console.WriteLine($"Result: {item.Value} ");
+            }
+            else
+            {
+                Console.WriteLine($"Found: {item.Issues.Count} issue (issues)");
+            }
         }
     }
 
