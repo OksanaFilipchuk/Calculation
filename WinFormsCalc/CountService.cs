@@ -35,8 +35,9 @@ public class CountService
         }
 
         var responseJson = await response.Content.ReadAsStringAsync();
-        return JsonSerializer.Deserialize<ComputationDTO>(responseJson,
+        ComputationDTO result = JsonSerializer.Deserialize<ComputationDTO>(responseJson,
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        return result;
     }
 }
 

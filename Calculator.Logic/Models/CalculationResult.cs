@@ -9,15 +9,15 @@ public class CalculationResult : IComparable<CalculationResult>
 
     public int CompareTo(CalculationResult other)
     {
-        if (Value == null)
+        if (Value == null || Value.Value < other.Value.Value)
         {
             return 1;
         }
-        if (other.Value == null)
+        if (other.Value == null || Value.Value > other.Value.Value)
         {
             return -1;
         }
 
-        return Value.Value.CompareTo(other.Value.Value);
+        return 0;
     }
 }

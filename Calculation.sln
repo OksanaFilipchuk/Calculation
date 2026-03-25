@@ -15,6 +15,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Logging", "Logging\Logging.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Setting", "Setting\Setting.csproj", "{71C6A2F1-A834-4549-9935-B7FBEDA385D9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinFormsCalc", "WinFormsCalc\WinFormsCalc.csproj", "{5DC2976A-6C8A-4E28-B24B-C42A8C1BC184}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTOs", "DTOs\DTOs.csproj", "{81E80355-C23F-4BBB-96B3-04C3627487BD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +49,14 @@ Global
 		{71C6A2F1-A834-4549-9935-B7FBEDA385D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{71C6A2F1-A834-4549-9935-B7FBEDA385D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{71C6A2F1-A834-4549-9935-B7FBEDA385D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5DC2976A-6C8A-4E28-B24B-C42A8C1BC184}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5DC2976A-6C8A-4E28-B24B-C42A8C1BC184}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5DC2976A-6C8A-4E28-B24B-C42A8C1BC184}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5DC2976A-6C8A-4E28-B24B-C42A8C1BC184}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81E80355-C23F-4BBB-96B3-04C3627487BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81E80355-C23F-4BBB-96B3-04C3627487BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81E80355-C23F-4BBB-96B3-04C3627487BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81E80355-C23F-4BBB-96B3-04C3627487BD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

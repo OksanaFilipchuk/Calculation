@@ -1,5 +1,6 @@
-using System.Linq.Expressions;
+using Calculator.Logic;
 using DTOs.DTO;
+using System.Text;
 
 namespace WinFormsCalc
 {
@@ -40,7 +41,43 @@ namespace WinFormsCalc
                     SessionId = null
                 };
 
-                var result = await _service.CountAsync(request);
+                ComputationDTO result = await _service.CountAsync(request);
+                result = new ComputationDTO
+                {
+                    Id = result.Id,
+                    SessionId = result.SessionId,
+                    IsSuccess = result.IsSuccess,
+                    Value = result.Value,
+                    Expression = result.Expression,
+                    Issues = result.Issues,
+                    Position = result.Position
+                };
+                StringBuilder sb = new StringBuilder();
+                foreach (var item in result)
+                {
+
+                    var propValue = (KeyValuePair<string, object?>)item;
+                    string key = propValue.Key;
+                    object? value = propValue.Value;
+
+                    if (key == "Issues" && value is List<ValidationError> errors)
+                    {
+                        if (errors.Count < 1) continue;
+                        sb.Append(result.IssuesString());
+                        continue;
+                    }
+
+                    if (key == "Id" || key == "SessionId")
+                    {
+                        continue ;
+                    }
+                    sb.Append($"{key}: {value} ");
+                }
+
+                string resultText = sb.ToString();
+
+
+                label3.Text = resultText;
                 resultLabel.Text = $"Result: {result.Value}";
                 button1.Enabled = true;
             }
@@ -60,7 +97,6 @@ namespace WinFormsCalc
             button1.Enabled = !string.IsNullOrWhiteSpace(textBox1.Text);
         }
 
-        // Add this method to your Form1 class to resolve CS0103
         private void Form1_Load(object sender, EventArgs e)
         {
             // You can leave this empty or add initialization code here if needed
