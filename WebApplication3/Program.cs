@@ -31,6 +31,7 @@ public class Program
                         .AllowAnyMethod();
                 });
         });
+        builder.WebHost.UseUrls("https://localhost:5001", "http://localhost:5000");
         //builder.Services.AddSingleton<IAppLogger, Logger>();
         var app = builder.Build();
 
@@ -39,6 +40,11 @@ public class Program
         app.UseHttpsRedirection();
 
         app.UseAuthorization();
+
+        app.UseDefaultFiles();
+        app.UseStaticFiles();
+
+        app.MapFallbackToFile("index.html");
 
 
         app.UseCors("AngularDev");
