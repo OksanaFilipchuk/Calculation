@@ -197,11 +197,9 @@ public class ComputationController : ControllerBase
         }
 
 
-
-
         await _context.SaveChangesAsync();
 
-        return Ok(itemToUpdate);
+        return Ok(sessionComputation);
     }
 
     // DELETE: api/Results/5
