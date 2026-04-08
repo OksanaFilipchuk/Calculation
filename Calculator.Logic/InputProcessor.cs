@@ -39,7 +39,7 @@ public class InputProcessor
         }
         catch (DivideByZeroException e) 
         { 
-            Logger.Error(e.Message);
+            Log.Error("Can't  divide by zero: {message}", e.Message);
             issues.Add(new ValidationError(Enums.ValidationErrorType.InvalidOperation));
         }
         catch (Exception e)

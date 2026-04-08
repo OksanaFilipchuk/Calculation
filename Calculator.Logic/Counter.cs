@@ -34,13 +34,6 @@ public class Counter
 
                     i = listToCount.FindIndex(item => item.Value == operation.Symbol);
                 }
-                catch (DivideByZeroException ex)
-                {
-                    //Log.Error($"Count method: {ex.Message}");
-                    Logger.Error($"Count method: {ex.Message}");
-        
-                    throw;
-                }
                 catch (Exception ex)
                 {
                     //Log.Error($"Count method: {ex.Message}");
