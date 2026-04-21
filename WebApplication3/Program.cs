@@ -1,6 +1,5 @@
 using Logging;
 using Microsoft.EntityFrameworkCore;
-using WebApplication.AutoMappers;
 using WebApplication.Models;
 
 
@@ -16,9 +15,7 @@ public class Program
 
         builder.Services.AddControllers();
         builder.Services.AddDbContext<Context>(opt => opt.UseSqlServer(
-            builder.Configuration.GetConnectionString("DefaultConnection")));
-        builder.Services.AddAutoMapper(typeof(ComputationProfile));
-        builder.Services.AddAutoMapper(typeof(SessionModelProfile));
+        builder.Configuration.GetConnectionString("DefaultConnection")));
         
         builder.Services.AddCors(options =>
         {
@@ -32,7 +29,6 @@ public class Program
                 });
         });
         builder.WebHost.UseUrls("https://localhost:5001", "http://localhost:5000");
-        //builder.Services.AddSingleton<IAppLogger, Logger>();
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.

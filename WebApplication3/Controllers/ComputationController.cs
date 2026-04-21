@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Calculator.Logic;
+﻿using Calculator.Logic;
 using DTOs.DTO;
 using Logging;
 using Microsoft.AspNetCore.Mvc;
@@ -14,11 +13,9 @@ namespace WebApplication.Controllers;
 public class ComputationController : ControllerBase
 {
     private readonly Context _context;
-    private readonly IMapper _mapper;
 
-    public ComputationController(Context context, IMapper mapper)
+    public ComputationController(Context context)
     {
-        _mapper = mapper;
         _context = context;
     }
 
@@ -99,9 +96,8 @@ public class ComputationController : ControllerBase
         }
 
         await _context.SaveChangesAsync();
-        var dto = _mapper.Map<ComputationDTO>(entityComputation);
         FSLogger.Dispose();
-        return Ok(dto);
+        return Ok(entityComputation.ToComputationDTO());
     }
 
 
@@ -121,23 +117,23 @@ public class ComputationController : ControllerBase
 
     // GET: api/Results/5
     [HttpGet("{id}")]
-    public async Task<ActionResult<ComputationModel>> GetResult(int id)
+    public async Task<ActionResult<ComputationDTO>> GetResult(int id)
     {
-        var result = await _context.ComputationResults.FindAsync(id);
+        ComputationModel result = await _context.ComputationResults.FindAsync(id);
 
         if (result == null)
         {
             return NotFound();
         }
 
-        return result;
+        return result.ToComputationDTO();
     }
 
     // PUT: api/Results/5
     [HttpPut("{id}")]
-    public async Task<ActionResult<ComputationModel>> PutResult(int id, [FromBody] NewCalculationDTO newCalculation)
+    public async Task<ActionResult<ComputationDTO>> PutResult(int id, [FromBody] NewCalculationDTO newCalculation)
     {
-        var itemToUpdate = await _context.ComputationResults.FindAsync(id);
+        ComputationModel itemToUpdate = await _context.ComputationResults.FindAsync(id);
 
         if (itemToUpdate == null)
         {
@@ -152,11 +148,11 @@ public class ComputationController : ControllerBase
 
         await _context.SaveChangesAsync();
 
-        return Ok(itemToUpdate);
+        return Ok(itemToUpdate.ToComputationDTO());
     }
 
     [HttpPut("{id}/position")]
-    public async Task<ActionResult<ComputationModel>> UpdatePosition(int id, [FromBody] NewPositionDTO newPosition)
+    public async Task<ActionResult<List<ComputationDTO>>> UpdatePosition(int id, [FromBody] NewPositionDTO newPosition)
     {
         var itemToUpdate = await _context.ComputationResults.FindAsync(id);
 
@@ -168,7 +164,7 @@ public class ComputationController : ControllerBase
             .Where(c => c.SessionId == itemToUpdate.SessionId)
             .Select(c => c.Position)
             .ToListAsync();
-        var sessionComputation = await _context.ComputationResults
+        List<ComputationModel> sessionComputations = await _context.ComputationResults
             .Where(c => c.SessionId == itemToUpdate.SessionId)
             .ToListAsync();
 
@@ -176,14 +172,14 @@ public class ComputationController : ControllerBase
         {
             if (itemToUpdate.Position > newPosition.Position)
             {
-                sessionComputation
+                sessionComputations
                     .Where(s => s.Position >= newPosition.Position && s.Position < itemToUpdate.Position)
                     .ToList()
                     .ForEach(c => c.Position += 1);
             }
             else
             {
-                sessionComputation
+                sessionComputations
                     .Where(s => s.Position <= newPosition.Position && s.Position > itemToUpdate.Position)
                     .ToList()
                     .ForEach(c => c.Position -= 1);
@@ -199,7 +195,7 @@ public class ComputationController : ControllerBase
 
         await _context.SaveChangesAsync();
 
-        return Ok(sessionComputation);
+        return Ok(sessionComputations.Select(comput=>comput.ToComputationDTO()).ToList());
     }
 
     // DELETE: api/Results/5

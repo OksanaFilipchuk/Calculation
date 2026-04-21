@@ -1,10 +1,10 @@
 ﻿using Calculator.Logic;
+using Calculator.Logic.Comparers;
+using Calculator.Logic.Models;
 using ConsoleCalc;
-using Setting;
 using Logging;
 using Logging.Enums;
-using Calculator.Logic.Models;
-using Calculator.Logic.Comparers;
+using Setting;
 
 
 internal class Program
@@ -13,7 +13,6 @@ internal class Program
     private static int CalculationHistoryLimit = 20;
     private static void Main(string[] args)
     {
-
         var commonSetting = (CommonSetting)new CommonSetting().Load();
         commonSetting.Save();
         ApplySettings(commonSetting);
@@ -64,7 +63,8 @@ internal class Program
             Console.WriteLine("Press 's' to see sorted last calculations by result value.");
             Console.WriteLine("Press 'i' to see sorted last calculations by number of issues.");
             var keyChar = Console.ReadKey(true).KeyChar;
-            if (keyChar == 'h' || keyChar == 'H') {
+            if (keyChar == 'h' || keyChar == 'H')
+            {
                 VisualisationService.DisplayCalculationHistory(CalculationHistory);
             }
             if (keyChar == 's' || keyChar == 'S')
@@ -79,6 +79,7 @@ internal class Program
                 sortedHistory.Sort(new IssuesCountComparer());
                 VisualisationService.DisplayCalculationHistory(sortedHistory);
             }
+
 
             if (isRunning)
             {
@@ -105,20 +106,28 @@ internal class Program
     {
         ConsoleColor color;
 
-        switch (hex.ToUpper()) {
-            case "#FF0000": color = ConsoleColor.Red;
+        switch (hex.ToUpper())
+        {
+            case "#FF0000":
+                color = ConsoleColor.Red;
                 break;
-            case "#00FF00": color = ConsoleColor.Green;
+            case "#00FF00":
+                color = ConsoleColor.Green;
                 break;
-            case "#0000FF": color = ConsoleColor.Blue;
+            case "#0000FF":
+                color = ConsoleColor.Blue;
                 break;
-            case "#FFFF00": color = ConsoleColor.Yellow;
+            case "#FFFF00":
+                color = ConsoleColor.Yellow;
                 break;
-            case "#000000": color = ConsoleColor.Black;
+            case "#000000":
+                color = ConsoleColor.Black;
                 break;
-            case "#FFFFFF": color = ConsoleColor.White;
+            case "#FFFFFF":
+                color = ConsoleColor.White;
                 break;
-            default: color = ConsoleColor.DarkBlue;
+            default:
+                color = ConsoleColor.DarkBlue;
                 break;
 
         }
@@ -134,6 +143,5 @@ internal class Program
         //    _ => ConsoleColor.DarkBlue
         //};
     }
-
 
 }
